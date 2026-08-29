@@ -7,7 +7,7 @@
 - **RBAC 用户分权**：角色/权限 CRUD + 用户-角色、角色-权限分配（幂等）+ 用户权限聚合查询（MyBatis join），删除自动级联清理关联
 - **参数校验**：`@Valid` + Jakarta Validation（`@NotBlank` / `@Email`），失败返回 400 及字段错误
 - **全局异常处理**：`@RestControllerAdvice` 统一捕获，避免堆栈泄露
-- **自动时间戳**：JPA 实体 `@PrePersist` / `@PreUpdate`；MyBatis 服务层手动填充
+- **自动时间戳**：`created_at` / `updated_at` 由数据库约束自动维护（`DEFAULT CURRENT_TIMESTAMP` / `ON UPDATE CURRENT_TIMESTAMP`），应用侧（JPA / MyBatis）均不写入，由 Hibernate `@Generated` 回读
 - **业务唯一性校验**：用户名、邮箱唯一（两套持久层各自实现）
 - **前端主题**：深色 header（#1a1a2e）+ Vue 绿（#41b883）主色 + 左侧导航 + Element Plus 中文语言包
 - **前端路由**：hash 模式（URL 形如 `/#/users`），静态托管下深链接刷新不 404
